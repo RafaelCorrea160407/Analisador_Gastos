@@ -13,8 +13,8 @@ A planilha obrigatoriamente deve possuir as seguintes colunas:
 | Data | ✅ |
 | Descrição | ✅ |
 | Categoria | ✅ |
-| Tipo | ✅ |
-| Valor | ✅ |
+| Tipo | ✅ | 
+| Valor | ✅ | 
 
 Caso alguma coluna obrigatória não exista, o programa deve interromper a execução e informar ao usuário qual coluna está faltando.
 
@@ -26,10 +26,10 @@ Caso alguma coluna obrigatória não exista, o programa deve interromper a execu
 
 | Regra | Ação |
 |--------|------|
-| Planilha vazia | Encerrar programa |
-| Coluna obrigatória ausente | Encerrar programa |
-| Colunas duplicadas | Encerrar programa |
-| Arquivo diferente de `.xlsx` | Encerrar programa |
+| Planilha vazia | Encerrar programa | ok
+| Coluna obrigatória ausente | Encerrar programa | ok
+| Colunas duplicadas | Encerrar programa | ok
+| Arquivo diferente de `.xlsx` | Encerrar programa | ok
 
 ---
 
@@ -37,9 +37,9 @@ Caso alguma coluna obrigatória não exista, o programa deve interromper a execu
 
 | Regra | Ação |
 |--------|------|
-| Campo vazio | Ignorar linha |
-| Data inválida | Ignorar linha |
-| Data em outro formato válido | Normalizar para `DD/MM/AAAA` |
+| Campo vazio | Ignorar linha | ok
+| Data inválida | Ignorar linha | ok
+| Data em outro formato válido | Normalizar para `DD/MM/AAAA` | ok
 
 Exemplos:
 
