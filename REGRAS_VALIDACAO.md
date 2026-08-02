@@ -86,7 +86,7 @@ Mercado Extra
 | Campo vazio | Ignorar linha |
 | Espaços extras | Remover automaticamente |
 | Diferença apenas entre maiúsculas/minúsculas | Normalizar automaticamente |
-| Qualquer categoria nova | Aceitar |
+| Categoria não cadastrada | Exibir erro e listar as categorias aceitas |
 
 Exemplo:
 
@@ -117,8 +117,7 @@ Valores aceitos:
 | Receita/receita/RECEITA | Normalizar para `Receita` |
 | Despesa/despesa/DESPESA | Normalizar para `Despesa` |
 | Qualquer outro valor | Ignorar linha |
-| Valores negativos | Ignorar linha e informar ao usuário |
-| Mais de duas casas decimais | Arredondar para duas casas |
+
 
 
 ---
@@ -127,10 +126,9 @@ Valores aceitos:
 
 | Regra | Ação |
 |--------|------|
-| Campo vazio | Ignorar linha |
-| Não numérico | Ignorar linha |
-| Número negativo | Ignorar linha |
-| Valor igual a zero | Ignorar linha |
+| Campo vazio | guardar na variavel valores_invalidos |
+| Não numérico | guardar na variavel valores_invalidos |
+| Número negativo | Transformar em positivo |
 | Mais de duas casas decimais | Arredondar para duas casas |
 
 ---
