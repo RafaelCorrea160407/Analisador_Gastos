@@ -1,15 +1,17 @@
-<div align="center">
+<p align="center">
+  <img src="assets/banner.png" alt="Financial Insight Banner" width="100%">
+</p>
 
-<img src="assets/banner.png" alt="Financial Insight Banner" width="100%">
+<p align="center">
 
-<br><br>
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://financial-insight-dashboard.streamlit.app)
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue?style=for-the-badge&logo=python)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit)
-![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.x-FF4B4B?style=for-the-badge&logo=streamlit)
+![Plotly](https://img.shields.io/badge/Plotly-6.x-3F4F75?style=for-the-badge&logo=plotly)
 
-</div>
+</p>
 
 ---
 
