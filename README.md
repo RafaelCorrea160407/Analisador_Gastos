@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/financial-insight-banner.png" alt="Financial Insight Banner" width="100%">
+<img src="C:\Users\Usuário\Documents\Analisador_Gastos\assets\financial-insight-banner.png" alt="Financial Insight Banner" width="100%">
 
 <br><br>
 
