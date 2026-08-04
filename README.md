@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="assets/financial-insight-banner.png" alt="Financial Insight Banner" width="100%">
+<img src="<img width="1774" height="887" alt="ChatGPT Image 4 de ago  de 2026, 18_59_48" src="https://github.com/user-attachments/assets/1479a71c-5db1-4992-85ac-8601f9e2fd74" />
+" alt="Financial Insight Banner" width="100%">
 
 <br>
 
