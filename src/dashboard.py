@@ -40,13 +40,18 @@ st.set_page_config(
 )
 
 
-def aplicar_estilos() -> None:
-    """Aplica o design system visual do Financial Insight."""
+def aplicar_estilos(modo_escuro: bool = False) -> None:
+    """Aplica o design system visual em modo claro ou escuro."""
+    fundo = "#111827" if modo_escuro else "#F7F9FC"
+    superficie = "#1F2937" if modo_escuro else "#FFFFFF"
+    texto = "#F9FAFB" if modo_escuro else "#1F2937"
+    texto_secundario = "#D1D5DB" if modo_escuro else "#475467"
+    borda = "#374151" if modo_escuro else "#E5E7EB"
     st.markdown(
         f"""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        .stApp {{ background: {CORES['fundo']}; color: {CORES['texto']}; font-family: Inter, sans-serif; }}
+        :root {{ color-scheme: {"dark" if modo_escuro else "light"}; }}
+        .stApp {{ background: {fundo}; color: {texto}; font-family: Inter, sans-serif; }}
         [data-testid="stSidebar"] {{ background: {CORES['economia']}; }}
         [data-testid="stSidebar"] * {{ color: #FFFFFF !important; }}
         .brand {{ display:flex; align-items:center; gap:12px; margin:4px 0 28px; }}
@@ -58,15 +63,32 @@ def aplicar_estilos() -> None:
         .hero-mark {{ width:52px; height:52px; border-radius:16px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; }}
         .hero h1 {{ margin:0; font-size:2.2rem; letter-spacing:-.05em; }}
         .hero p {{ margin:7px 0 0; color:#DBEAFE; font-size:1rem; }}
-        .metric-shell {{ background:#FFFFFF; border:1px solid #E5E7EB; border-radius:18px; padding:6px 10px 2px; box-shadow:0 8px 22px rgba(31,41,55,.07); transition:transform .2s ease, box-shadow .2s ease; }}
+        .metric-shell {{ background:{superficie}; border:1px solid {borda}; border-radius:18px; padding:6px 10px 2px; box-shadow:0 8px 22px rgba(31,41,55,.07); transition:transform .2s ease, box-shadow .2s ease; }}
         .metric-shell:hover {{ transform:translateY(-3px); box-shadow:0 14px 28px rgba(31,41,55,.13); }}
         .metric-shell [data-testid="stMetric"] {{ background:transparent; border:0; padding:12px 10px 10px; }}
-        .metric-shell [data-testid="stMetricLabel"] {{ color:#667085; font-weight:600; }}
-        .metric-shell [data-testid="stMetricValue"] {{ color:#1F2937; font-size:1.45rem; font-weight:800; }}
-        .insight-card {{ background:#FFFFFF; border:1px solid #E5E7EB; border-left:4px solid #2563EB; border-radius:14px; padding:15px 17px; margin:9px 0; box-shadow:0 5px 15px rgba(31,41,55,.05); }}
+        .metric-shell [data-testid="stMetric"], .metric-shell [data-testid="stMetric"] *, .metric-shell [data-testid="stMetricLabel"], .metric-shell [data-testid="stMetricLabel"] *, .metric-shell [data-testid="stMetricValue"], .metric-shell [data-testid="stMetricValue"] * {{ color:{texto} !important; opacity:1 !important; visibility:visible !important; -webkit-text-fill-color:{texto} !important; }}
+        .metric-shell [data-testid="stMetricLabel"] {{ color:{texto_secundario} !important; }}
+        .metric-shell [data-testid="stMetricValue"] {{ color:{texto} !important; font-size:1.45rem !important; font-weight:800 !important; }}
+        .stApp [data-testid="stMarkdownContainer"] p, .stApp [data-testid="stMarkdownContainer"] span {{ color:{texto} !important; }}
+        .metric-shell [data-testid="stMetricLabel"] {{ color:{texto_secundario} !important; font-weight:600; }}
+        .metric-shell [data-testid="stMetricValue"] {{ color:{texto} !important; font-size:1.45rem; font-weight:800; }}
+        .insight-card {{ background:{superficie}; border:1px solid {borda}; border-left:4px solid #2563EB; border-radius:14px; padding:15px 17px; margin:9px 0; box-shadow:0 5px 15px rgba(31,41,55,.05); }}
         .stButton > button {{ border-radius:10px; font-weight:700; border:1px solid #D0D5DD; }}
         .stButton > button[kind="primary"] {{ background:#2563EB; border-color:#2563EB; }}
         div[data-testid="stDataFrame"] {{ border:1px solid #E5E7EB; border-radius:14px; overflow:hidden; }}
+        .metric-shell [data-testid="stMetricValue"], .metric-shell [data-testid="stMetricValue"] *, .metric-shell [data-testid="stMetricValue"] p, .metric-shell [data-testid="stMetricValue"] div {{ color:{texto} !important; opacity:1 !important; visibility:visible !important; }}
+        .metric-shell [data-testid="stMetricLabel"], .metric-shell [data-testid="stMetricLabel"] *, .metric-shell [data-testid="stMetricLabel"] p, .metric-shell [data-testid="stMetricLabel"] div {{ color:{texto_secundario} !important; opacity:1 !important; visibility:visible !important; }}
+        .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp .stMarkdown {{ color:{texto} !important; }}
+        [data-testid="stFileUploader"] label, [data-testid="stFileUploader"] label p, [data-testid="stFileUploader"] small {{ color:{texto} !important; }}
+        [data-testid="stFileUploaderDropzone"] {{ background:{superficie} !important; border:1px solid {borda} !important; }}
+        [data-testid="stFileUploaderDropzone"] button {{ background:#2563EB !important; color:#FFFFFF !important; min-height:40px !important; font-weight:700 !important; }}
+        [data-testid="stSidebar"] .stButton, [data-testid="stSidebar"] .stButton > button {{ width:100% !important; }}
+        [data-testid="stSidebar"] .stButton > button {{ background:#2563EB !important; border:1px solid #2563EB !important; color:#FFFFFF !important; min-height:44px !important; font-weight:700 !important; opacity:1 !important; }}
+        [data-testid="stSidebar"] .stButton > button *, [data-testid="stSidebar"] .stButton > button p, [data-testid="stSidebar"] .stButton > button span {{ color:#FFFFFF !important; opacity:1 !important; visibility:visible !important; }}
+        [data-testid="stSidebar"] .stButton > button:hover {{ background:#1D4ED8 !important; }}
+        .stDownloadButton > button, [data-testid="stDownloadButton"] button {{ background:#2563EB !important; color:#FFFFFF !important; min-height:44px !important; font-weight:700 !important; opacity:1 !important; }}
+        .stDownloadButton > button *, [data-testid="stDownloadButton"] button *, .stDownloadButton > button p, [data-testid="stDownloadButton"] button p, .stDownloadButton > button span, [data-testid="stDownloadButton"] button span {{ color:#FFFFFF !important; opacity:1 !important; visibility:visible !important; }}
+        .stDownloadButton > button, [data-testid="stDownloadButton"] button {{ color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -363,7 +385,9 @@ def exportar_pdf(resultados: dict) -> str | None:
 
 def main() -> None:
     """Executa o dashboard completo."""
-    aplicar_estilos()
+    modo_escuro = st.sidebar.toggle("🌙 Modo escuro", value=st.session_state.get("modo_escuro", False))
+    st.session_state["modo_escuro"] = modo_escuro
+    aplicar_estilos(modo_escuro)
     st.markdown(
         '<div class="hero"><div class="hero-layout"><div class="hero-mark">FI</div><div><h1>Financial Insight</h1><p>Transformando dados financeiros em decisões inteligentes.</p></div></div></div>',
         unsafe_allow_html=True,
@@ -447,6 +471,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 

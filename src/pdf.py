@@ -93,10 +93,14 @@ def _cabecalho_rodape(canvas, documento):
     canvas.setStrokeColor(colors.HexColor("#E4E7EC"))
     canvas.setLineWidth(.5)
     canvas.line(18 * mm, altura - 18 * mm, largura - 18 * mm, altura - 18 * mm)
+    canvas.setFillColor(AZUL)
+    canvas.roundRect(18 * mm, altura - 17 * mm, 8 * mm, 8 * mm, 2 * mm, fill=1, stroke=0)
+    canvas.setFont("Helvetica-Bold", 5.5)
+    canvas.setFillColor(colors.white)
+    canvas.drawCentredString(22 * mm, altura - 14.3 * mm, "FI")
     canvas.setFont("Helvetica-Bold", 8)
     canvas.setFillColor(AZUL_ESCURO)
-    canvas.drawString(18 * mm, altura - 13 * mm, "FINANCIAL INSIGHT")
-    canvas.setFont("Helvetica", 8)
+    canvas.drawString(29 * mm, altura - 13 * mm, "FINANCIAL INSIGHT")
     canvas.setFillColor(CINZA_TEXTO)
     canvas.drawRightString(largura - 18 * mm, altura - 13 * mm, "Relatório Financeiro")
     canvas.line(18 * mm, 15 * mm, largura - 18 * mm, 15 * mm)
@@ -108,25 +112,44 @@ def _cabecalho_rodape(canvas, documento):
 
 
 def _capa(estilos):
-    """Monta a capa do relatório."""
+    """Monta uma capa compacta sem cortar o conteúdo principal."""
     data_geracao = datetime.now().strftime("%d/%m/%Y às %H:%M")
+    marca_style = ParagraphStyle(
+        name="CapaMarca",
+        parent=estilos["CapaSubtitulo"],
+        fontName="Helvetica-Bold",
+        fontSize=12,
+        textColor=colors.white,
+        alignment=TA_CENTER,
+    )
+    marca = Table(
+        [[_paragrafo("FI", marca_style)]],
+        colWidths=[14 * mm],
+        rowHeights=[14 * mm],
+        style=TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), AZUL),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ]),
+    )
     conteudo = [
-        Spacer(1, 38 * mm),
+        marca,
+        Spacer(1, 3 * mm),
         _paragrafo("Financial Insight", estilos["CapaTitulo"]),
-        Spacer(1, 6 * mm),
+        Spacer(1, 2 * mm),
         _paragrafo("Relatório financeiro executivo", estilos["CapaSubtitulo"]),
-        Spacer(1, 60 * mm),
+        Spacer(1, 3 * mm),
         _paragrafo(f"Gerado em {data_geracao}", estilos["CapaSubtitulo"]),
     ]
-    tabela = Table([[conteudo]], colWidths=[174 * mm], rowHeights=[78 * mm])
+    tabela = Table([[conteudo]], colWidths=[174 * mm], rowHeights=[55 * mm])
     tabela.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), AZUL_ESCURO),
         ("BOX", (0, 0), (-1, -1), 0, AZUL_ESCURO),
         ("LEFTPADDING", (0, 0), (-1, -1), 22 * mm),
         ("RIGHTPADDING", (0, 0), (-1, -1), 12 * mm),
         ("TOPPADDING", (0, 0), (-1, -1), 5 * mm),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5 * mm),
     ]))
-    return [tabela, Spacer(1, 8 * mm)]
+    return [tabela, Spacer(1, 7 * mm)]
 
 
 def _cards_resumo(resultados, estilos):
