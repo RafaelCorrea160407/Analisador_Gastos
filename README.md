@@ -1,13 +1,8 @@
 <div align="center">
-<p align="center">
-  <img src="assets/financial-insight-banner.png" alt="Financial Insight Banner" width="1000">
-</p>
 
-# 📊 Financial Insight
+<img src="assets/financial-insight-banner.png" alt="Financial Insight Banner" width="100%">
 
-### Transformando dados financeiros em decisões inteligentes.
-
-Dashboard de análise financeira desenvolvido com **Python**, **Pandas**, **Streamlit**, **Plotly** e **Inteligência Artificial**.
+<br>
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue?style=for-the-badge&logo=python)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=for-the-badge&logo=pandas)
@@ -15,7 +10,6 @@ Dashboard de análise financeira desenvolvido com **Python**, **Pandas**, **Stre
 ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly)
 
 </div>
-
 
 ---
 
