@@ -1,4 +1,7 @@
 <div align="center">
+<p align="center">
+  <img src="assets/financial-insight-banner.png" alt="Financial Insight Banner" width="1000">
+</p>
 
 # 📊 Financial Insight
 
@@ -13,9 +16,6 @@ Dashboard de análise financeira desenvolvido com **Python**, **Pandas**, **Stre
 
 </div>
 
-<p align="center">
-  <img src="assets/financial-insight-banner.png" alt="Financial Insight" width="1200">
-</p>
 
 ---
 
