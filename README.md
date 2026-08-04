@@ -13,6 +13,10 @@ Dashboard de análise financeira desenvolvido com **Python**, **Pandas**, **Stre
 
 </div>
 
+<p align="center">
+  <img src="assets/financial-insight-banner.png" alt="Financial Insight" width="900">
+</p>
+
 ---
 
 # 📖 Sobre o projeto
@@ -126,11 +130,11 @@ streamlit run src/dashboard.py
 
 ## Dashboard
 
-> *(Adicionar GIF ou screenshot do dashboard)*
+<img src="assets/dashboard-financial-insight.gif" alt="Demonstração do dashboard Financial Insight" width="100%">
 
 ## Relatório PDF
 
-> *(Adicionar screenshot do PDF)*
+<img src="assets/pdf-financial-insight.gif" alt="Demonstração da exportação do relatório PDF" width="100%">
 
 ## Insights com IA
 
@@ -160,3 +164,7 @@ Toda a lógica de programação, arquitetura, validação dos dados, análises f
 ⭐ Se este projeto foi útil para você, deixe uma estrela no repositório!
 
 </div>
+
+<p align="center">
+  <img src="assets/financial-insight-banner.png" alt="Financial Insight" width="900">
+</p>
