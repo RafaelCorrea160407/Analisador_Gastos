@@ -1,141 +1,64 @@
-from analise import (
-    calcular_receita,
-    calcular_despesa,
-    calcular_saldo,
-    calcular_receita_mensal,
-    calcular_despesa_mensal,
-    calcular_saldo_mensal,
-    calcular_media_receita_mensal,
-    calcular_media_gastos_mensal,
-    movimentacoes_mensal,
-    ticket_medio,
-    taxa_economia,
-    gasto_por_categoria,
-    percentual_gasto_por_categoria,
-    categoria_maior_gasto,
-    categoria_menor_gasto,
-    calcular_mes_maior_receita,
-    calcular_mes_menor_receita,
-    calcular_mes_maior_gasto,
-    calcular_mes_menor_gasto,
-    calcular_categoria_maior_gasto_mensal,
-    top_cinco_despesas,
-    top_cinco_receitas,
-)
+from analise import *
+from graficos import gerar_graficos
+from pdf import gerar_pdf
 
 
-def gerar_relatorio(df):
+def coletar_analises(df):
 
-    # ============================================================
-    #                     ANÁLISES GERAIS
-    # ============================================================
+    resultados = {
 
-    receita = calcular_receita(df)
-    despesa = calcular_despesa(df)
-    saldo = calcular_saldo(df)
-    economia = taxa_economia(df)
+        "receita": calcular_receita(df),
+        "despesa": calcular_despesa(df),
+        "saldo": calcular_saldo(df),
+        "taxa_economia": taxa_economia(df),
 
-    # ============================================================
-    #                    ANÁLISES MENSAIS
-    # ============================================================
+        "receita_mensal": calcular_receita_mensal(df),
+        "despesa_mensal": calcular_despesa_mensal(df),
+        "saldo_mensal": calcular_saldo_mensal(df),
 
-    receita_mensal = calcular_receita_mensal(df)
-    despesa_mensal = calcular_despesa_mensal(df)
-    saldo_mensal = calcular_saldo_mensal(df)
+        "media_receita": calcular_media_receita_mensal(df),
+        "media_despesa": calcular_media_gastos_mensal(df),
 
-    media_receita = calcular_media_receita_mensal(df)
-    media_despesa = calcular_media_gastos_mensal(df)
+        "movimentacoes": movimentacoes_mensal(df),
 
-    movimentacoes = movimentacoes_mensal(df)
+        "mes_maior_receita": calcular_mes_maior_receita(df),
+        "mes_menor_receita": calcular_mes_menor_receita(df),
 
-    mes_maior_receita = calcular_mes_maior_receita(df)
-    mes_menor_receita = calcular_mes_menor_receita(df)
+        "mes_maior_gasto": calcular_mes_maior_gasto(df),
+        "mes_menor_gasto": calcular_mes_menor_gasto(df),
 
-    mes_maior_gasto = calcular_mes_maior_gasto(df)
-    mes_menor_gasto = calcular_mes_menor_gasto(df)
+        "categoria_maior_mes": calcular_categoria_maior_gasto_mensal(df),
 
-    categoria_maior_mes = calcular_categoria_maior_gasto_mensal(df)
+        "gastos_categoria": gasto_por_categoria(df),
+        "percentual_categoria": percentual_gasto_por_categoria(df),
 
-    # ============================================================
-    #                  ANÁLISES POR CATEGORIA
-    # ============================================================
+        "categoria_maior": categoria_maior_gasto(df),
+        "categoria_menor": categoria_menor_gasto(df),
 
-    gastos_categoria = gasto_por_categoria(df)
-    percentual_categoria = percentual_gasto_por_categoria(df)
+        "ticket": ticket_medio(df),
 
-    categoria_maior = categoria_maior_gasto(df)
-    categoria_menor = categoria_menor_gasto(df)
+        "top5_despesas": top_cinco_despesas(df),
+        "top5_receitas": top_cinco_receitas(df),
+    }
 
-    # ============================================================
-    #                    OUTRAS ANÁLISES
-    # ============================================================
+    return resultados
 
-    ticket = ticket_medio(df)
-
-    top5_despesas = top_cinco_despesas(df)
-    top5_receitas = top_cinco_receitas(df)
-
-    # ============================================================
-    #                        RELATÓRIO
-    # ============================================================
+def gerar_relatorio_terminal(resultados):
 
     print("=" * 60)
-    print("               RELATÓRIO FINANCEIRO")
+    print("           RELATÓRIO FINANCEIRO")
     print("=" * 60)
 
-    print("\n📊 RESUMO GERAL")
-    print("-" * 60)
-    print(f"Receita Total............. R$ {receita:.2f}")
-    print(f"Despesa Total............. R$ {despesa:.2f}")
-    print(f"Saldo..................... R$ {saldo:.2f}")
-    print(f"Taxa de Economia.......... {economia:.2f}%")
+    print(f"Receita: {resultados['receita']}")
+    print(f"Despesa: {resultados['despesa']}")
+    print(f"Saldo: {resultados['saldo']}")
 
-    print("\n📅 ANÁLISE MENSAL")
-    print("-" * 60)
-    print(f"Média Receita Mensal...... R$ {media_receita:.2f}")
-    print(f"Média Despesa Mensal...... R$ {media_despesa:.2f}")
-    print(f"Mês Maior Receita......... {mes_maior_receita}")
-    print(f"Mês Menor Receita......... {mes_menor_receita}")
-    print(f"Mês Maior Gasto........... {mes_maior_gasto}")
-    print(f"Mês Menor Gasto........... {mes_menor_gasto}")
+def gerar_relatorios(df):
 
-    print("\nReceita por mês")
-    print(receita_mensal.round(2))
+    resultados = coletar_analises(df)
 
-    print("\nDespesa por mês")
-    print(despesa_mensal.round(2))
+    gerar_relatorio_terminal(resultados)
 
-    print("\nSaldo por mês")
-    print(saldo_mensal.round(2))
+    gerar_graficos(resultados)
 
-    print("\nMovimentações por mês")
-    print(movimentacoes)
-
-    print("\n🏷 GASTOS POR CATEGORIA")
-    print("-" * 60)
-    print(gastos_categoria.round(2))
-
-    print("\nPercentual por categoria")
-    print(percentual_categoria.round(2))
-
-    print(f"\nMaior categoria.......... {categoria_maior}")
-    print(f"Menor categoria.......... {categoria_menor}")
-
-    print("\nCategoria com maior gasto em cada mês")
-    print(categoria_maior_mes)
-
-    print("\nOUTROS INDICADORES")
-    print("-" * 60)
-    print(f"Ticket Médio............. R$ {ticket:.2f}")
-
-    print("\nTOP 5 DESPESAS")
-    print("-" * 60)
-    print(top5_despesas)
-
-    print("\nTOP 5 RECEITAS")
-    print("-" * 60)
-    print(top5_receitas)
-
-    print("\n" + "=" * 60)
-    print("           FIM DO RELATÓRIO")
-    print("=" * 60)
+    gerar_pdf(resultados)
